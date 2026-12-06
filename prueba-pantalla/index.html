@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/png" href="../icon-192.png">
-  <script src="./simulador.js"></script>
+  <script src="./configuracion.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async></script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>La Morazaneca | Caja de prueba</title>
+  <title>La Morazaneca | Caja conectada</title>
   <meta name="theme-color" content="#DB2E2B">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -1070,8 +1071,9 @@
   </style>
 </head>
 <body>
-  <aside role="note" style="padding:5px 10px;text-align:center;background:#261817;color:#fff;font-size:12px;font-weight:800">
-    CAJA DE PRUEBA · Los registros se borran al recargar
+  <aside aria-label="Conexión de Caja" style="text-align:center">
+    <span id="estadoConexionCaja" role="status"></span>
+    <button id="conectarCaja" type="button" class="ghost" hidden>Conectar con Google</button>
   </aside>
 <div class="page">
     <header class="topbar">
@@ -1295,6 +1297,7 @@
     </div>
   </div>
 
+<script src="./servicio-caja.js"></script>
 <script>
 let metodo = '';
 let fecha = '';
@@ -2067,8 +2070,17 @@ function render() {
 }
 
 function renderQueue() {
-  document.getElementById('queueStatus').textContent = cerrado ? 'Prueba cerrada' : 'Modo prueba';
-  document.getElementById('syncStatus').textContent = 'Datos ficticios';
+  document.getElementById('syncStatus').textContent = queue.length + ' por enviar';
+
+  if (cerrado) {
+    document.getElementById('queueStatus').textContent = 'Día cerrado';
+    return;
+  }
+
+  document.getElementById('queueStatus').textContent =
+    processing ? 'Sincronizando…'
+    : queue.length ? queue.length + ' en cola'
+    : 'Sin pendientes';
 }
 
 function q(n) {
